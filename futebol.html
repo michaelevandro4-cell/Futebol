@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Futebol Master</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Anton', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 40px 20px;
+      background-color: #111;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      color: #00ff99;
+    }
+    .scoreboard {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin: 30px 0;
+      font-size: 2em;
+    }
+    .team {
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      width: 200px;
+    }
+    .field {
+      width: 90%;
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: #006400;
+      border: 5px solid #fff;
+      border-radius: 20px;
+      height: 400px;
+      position: relative;
+    }
+    .ball {
+      width: 30px;
+      height: 30px;
+      background-color: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 185px;
+      left: 385px;
+    }
+    .controls {
+      margin-top: 40px;
+    }
+    .controls button {
+      background-color: #00ff99;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .controls button:hover {
+      background-color: #00cc77;
+    }
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Futebol Master</h1>
+    <p>Um jogo básico, mas com energia de final de campeonato!</p>
+  </header>
+
+  <div class="scoreboard">
+    <div class="team">
+      <h2>Time Azul</h2>
+      <p id="scoreA">0</p>
+    </div>
+    <div class="team">
+      <h2>Time Vermelho</h2>
+      <p id="scoreB">0</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="ball"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="score('A')">Gol Azul</button>
+    <button onclick="score('B')">Gol Vermelho</button>
+    <button onclick="reset()">Reiniciar</button>
+  </div>
+
+  <footer>
+    &copy; 2025 Futebol Master. Criado com paixão pelo jogo.
+  </footer>
+
+  <script>
+    let scoreA = 0;
+    let scoreB = 0;
+
+    function score(team) {
+      if (team === 'A') {
+        scoreA++;
+        document.getElementById('scoreA').textContent = scoreA;
+      } else {
+        scoreB++;
+        document.getElementById('scoreB').textContent = scoreB;
+      }
+    }
+
+    function reset() {
+      scoreA = 0;
+      scoreB = 0;
+      document.getElementById('scoreA').textContent = scoreA;
+      document.getElementById('scoreB').textContent = scoreB;
+    }
+  </script>
+</body>
+</html>
